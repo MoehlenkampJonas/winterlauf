@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Winterlauf Herren</title>
+<meta name="description" content="Startseite der Winterlauf-Challenge Herren">
+<meta name="theme-color" content="#123f73">
+<meta name="apple-mobile-web-app-title" content="Winterlauf">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+// Vom Startbildschirm geöffnet (?app=1): direkt zur Challenge
+const ZIEL='https://script.google.com/macros/s/AKfycbzcb-FsodY9wbQwII4Fo_uM2ZA1NBzu-W4dIFGhTaHMn2tFo7yK6Z-R0p2lpWzBq7Xu3w/exec';
+if(new URLSearchParams(location.search).has('app'))location.replace(ZIEL);
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#123f73;color:#fff;font:17px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:40px 20px 48px}
+img{display:block;width:112px;height:112px;border-radius:25px;box-shadow:0 0 0 2px #ffffff40}
+h1{font-size:34px;line-height:1.1;margin:22px 0 8px}h2{font-size:21px;margin:0 0 8px}
+a.los{display:block;text-align:center;background:#b84300;color:#fff;text-decoration:none;font-weight:600;font-size:19px;padding:15px;border-radius:10px;margin:22px 0 32px}
+a:focus-visible{outline:3px solid #ff6a13;outline-offset:3px}
+section{background:#fff;color:#101d2e;border-radius:12px;padding:18px 20px;margin-top:14px}ol{margin:0;padding-left:22px}li{margin-bottom:6px}
+p{margin:0}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" alt="">
+  <h1>Winterlauf-Challenge Herren</h1>
+  <p>Leg dir die Challenge als Icon aufs Handy, dann bist du mit einem Tipp drin.</p>
+  <a class="los" href="https://script.google.com/macros/s/AKfycbzcb-FsodY9wbQwII4Fo_uM2ZA1NBzu-W4dIFGhTaHMn2tFo7yK6Z-R0p2lpWzBq7Xu3w/exec">Zur Challenge</a>
+  <section id="ios"><h2>iPhone</h2><ol><li>Diese Seite in Safari öffnen.</li><li>Auf das Teilen-Symbol tippen (Quadrat mit Pfeil). Je nach Version steckt es hinter den drei Punkten.</li><li>„Zum Home-Bildschirm“ und dann „Hinzufügen“ wählen.</li></ol></section>
+  <section id="android"><h2>Android</h2><ol><li>Diese Seite in Chrome öffnen.</li><li>Oben rechts auf die drei Punkte tippen.</li><li>„Zum Startbildschirm hinzufügen“ wählen und bestätigen.</li></ol></section>
+</main>
+<script>
+// Damit das Icon später direkt zur Challenge führt, bekommt die Adresse vor dem Ablegen ?app=1
+history.replaceState(null,'','?app=1');
+if(/android/i.test(navigator.userAgent))document.querySelector('main').append(document.getElementById('ios'));
+addEventListener('pageshow',e=>{if(e.persisted)history.replaceState(null,'','?app=1')});
+</script>
+</body>
+</html>
